@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocAssist - Azure GPT Diagnostic</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+        .warning { background: #fff3cd; color: #856404; border: 1px solid #ffeaa7; }
+        .info { background: #d1ecf1; color: #0c5460; border: 1px solid #bee5eb; }
+        .test-btn {
+            background: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px 5px;
+        }
+        .test-btn:hover { background: #0056b3; }
+        #results { margin-top: 20px; }
+        .config-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 5px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 DocAssist Azure GPT Diagnostic Tool</h1>
+        <p>This tool helps diagnose issues with Azure GPT integration.</p>
+        
+        <div class="config-info">
+            <strong>Azure Configuration:</strong><br>
+            Endpoint: https://birlad-0258-vibe-code-resource.cognitiveservices.azure.com/<br>
+            Model: gpt-4o-mini<br>
+            Today's Date: September 19, 2025
+        </div>
+
+        <button class="test-btn" onclick="testAzureGPTStatus()">🔍 Check Azure GPT Status</button>
+        <button class="test-btn" onclick="testDirectAPICall()">🌐 Test Direct API Call</button>
+        <button class="test-btn" onclick="testReportGeneration()">📝 Test Report Generation</button>
+        <button class="test-btn" onclick="clearResults()">🧹 Clear Results</button>
+        
+        <div id="results"></div>
+    </div>
+
+    <script src="azure-gpt-integration.js"></script>
+    <script>
+        let diagnosticResults = [];
+        
+        function addResult(message, type = 'info') {
+            diagnosticResults.push({ message, type, timestamp: new Date().toISOString() });
+            updateResultsDisplay();
+        }
+        
+        function updateResultsDisplay() {
+            const resultsDiv = document.getElementById('results');
+            resultsDiv.innerHTML = diagnosticResults.map(result => 
+                `<div class="status ${result.type}">
+                    <strong>[${new Date(result.timestamp).toLocaleTimeString()}]</strong> ${result.message}
+                </div>`
+            ).join('');
+        }
+        
+        function clearResults() {
+            diagnosticResults = [];
+            updateResultsDisplay();
+        }
+        
+        async function testAzureGPTStatus() {
+            addResult('🔍 Testing Azure GPT Status...', 'info');
+            
+            try {
+                if (typeof window.azureGPT === 'undefined') {
+                    addResult('❌ window.azureGPT is not defined - Azure GPT not initialized!', 'error');
+                    return;
+                }
+                
+                if (!window.azureGPT.isOnline) {
+                    addResult('⚠️ Azure GPT is marked as offline', 'warning');
+                } else {
+                    addResult('✅ Azure GPT is marked as online', 'success');
+                }
+                
+                addResult(`📊 Configuration: ${JSON.stringify({
+                    endpoint: window.azureGPT.config.apiEndpoint,
+                    model: window.azureGPT.config.modelName,
+                    isConfigured: window.azureGPT.isConfigured
+                }, null, 2)}`, 'info');
+                
+            } catch (error) {
+                addResult(`❌ Error checking status: ${error.message}`, 'error');
+            }
+        }
+        
+        async function testDirectAPICall() {
+            addResult('🌐 Testing Direct API Call...', 'info');
+            
+            try {
+                if (!window.azureGPT) {
+                    addResult('❌ Azure GPT not available for testing', 'error');
+                    return;
+                }
+                
+                const testResult = await window.azureGPT.testConnection();
+                if (testResult.success) {
+                    addResult(`✅ API Connection Successful! Response: ${testResult.message}`, 'success');
+                } else {
+                    addResult(`❌ API Connection Failed: ${testResult.error}`, 'error');
+                }
+                
+            } catch (error) {
+                addResult(`❌ Direct API test failed: ${error.message}`, 'error');
+                console.error('API Test Error:', error);
+            }
+        }
+        
+        async function testReportGeneration() {
+            addResult('📝 Testing Report Generation...', 'info');
+            
+            try {
+                if (!window.azureGPT) {
+                    addResult('❌ Azure GPT not available for report generation', 'error');
+                    return;
+                }
+                
+                const testReport = await window.azureGPT.generateMedicalReport(
+                    'mri-knee',
+                    'John Doe, Age 35, Male',
+                    'Patient presents with knee pain and swelling after sports injury. Limited range of motion noted.',
+                    'Requesting evaluation for ligament injury'
+                );
+                
+                if (testReport && testReport.content) {
+                    addResult(`✅ Report Generated Successfully! Preview: ${testReport.content.substring(0, 200)}...`, 'success');
+                } else {
+                    addResult('❌ Report generation returned empty result', 'error');
+                }
+                
+            } catch (error) {
+                addResult(`❌ Report generation failed: ${error.message}`, 'error');
+                console.error('Report Generation Error:', error);
+            }
+        }
+        
+        // Auto-run status check on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            setTimeout(() => {
+                addResult('🚀 DocAssist Diagnostic Tool Initialized', 'info');
+                testAzureGPTStatus();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>

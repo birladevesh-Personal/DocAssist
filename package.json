@@ -1,0 +1,33 @@
+{
+  "name": "docassist",
+  "version": "1.0.0",
+  "description": "AI-powered medical imaging reporting assistant",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8080",
+    "serve": "python -m http.server 8080",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "keywords": [
+    "medical",
+    "ai",
+    "radiology",
+    "imaging",
+    "reports",
+    "healthcare",
+    "mri",
+    "ultrasound"
+  ],
+  "author": "DocAssist Team",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/docassist.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/docassist/issues"
+  },
+  "homepage": "https://github.com/your-username/docassist#readme",
+  "devDependencies": {},
+  "dependencies": {}
+}

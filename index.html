@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocAssist - AI Medical Imaging Reporter</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">\n    <link rel="stylesheet" href="enhanced-report-styles.css">
+    <link rel="stylesheet" href="voice-input-styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo-section">
+                <i class="fas fa-x-ray logo-icon"></i>
+                <h1>DocAssist</h1>
+                <p class="tagline">AI-Powered Medical Imaging Reports</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <!-- Scan Type Selection -->
+            <section class="scan-selection">
+                <h2><i class="fas fa-microscope"></i> Select Scan Type</h2>
+                <div class="scan-grid">
+                    <div class="scan-card" data-scan="mri-knee">
+                        <i class="fas fa-bone"></i>
+                        <h3>MRI - Knee</h3>
+                        <p>Knee joint imaging</p>
+                    </div>
+                    <div class="scan-card" data-scan="mri-brain">
+                        <i class="fas fa-brain"></i>
+                        <h3>MRI - Brain</h3>
+                        <p>Cranial imaging</p>
+                    </div>
+                    <div class="scan-card" data-scan="mri-ankle">
+                        <i class="fas fa-walking"></i>
+                        <h3>MRI - Ankle</h3>
+                        <p>Ankle joint imaging</p>
+                    </div>
+                    <div class="scan-card" data-scan="usg-abdomen">
+                        <i class="fas fa-heart-pulse"></i>
+                        <h3>USG - Abdomen</h3>
+                        <p>Abdominal ultrasound</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Input Section -->
+            <section class="input-section" style="display: none;">
+                <h2><i class="fas fa-edit"></i> Clinical Findings Input</h2>
+                <div class="input-container">
+                    <div class="selected-scan-info">
+                        <span id="selected-scan-display"></span>
+                        <button class="change-scan-btn" onclick="changeScantType()">
+                            <i class="fas fa-exchange-alt"></i> Change
+                        </button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="patient-info">Patient Information (Optional)</label>
+                        <div class="voice-input-container">
+                            <input type="text" id="patient-info" placeholder="Patient age, gender, clinical history...">
+                            <button type="button" class="voice-btn" onclick="startVoiceInput('patient-info')" title="Click to speak">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="clinical-findings">Clinical Findings *</label>
+                        <div class="voice-input-container">
+                            <textarea 
+                                id="clinical-findings" 
+                                placeholder="Enter your clinical findings, observations, and measurements here..."
+                                rows="8"
+                            ></textarea>
+                            <button type="button" class="voice-btn voice-btn-textarea" onclick="startVoiceInput('clinical-findings')" title="Click to speak">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additional-notes">Additional Notes (Optional)</label>
+                        <div class="voice-input-container">
+                            <textarea 
+                                id="additional-notes" 
+                                placeholder="Any additional observations or concerns..."
+                                rows="3"
+                            ></textarea>
+                            <button type="button" class="voice-btn voice-btn-textarea" onclick="startVoiceInput('additional-notes')" title="Click to speak">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button class="action-btn sample-btn" onclick="loadSampleReport()">
+                            <i class="fas fa-file-medical"></i> Load Sample Report
+                        </button>
+                        <button class="generate-btn" onclick="generateReport()">
+                            <i class="fas fa-magic"></i> Generate Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Report Output Section -->
+            <section class="report-section" style="display: none;">
+                <h2><i class="fas fa-file-medical"></i> Generated Medical Report</h2>
+                <div class="report-container">
+                    <div class="report-header">
+                        <h3>Medical Imaging Report</h3>
+                        <div class="report-meta">
+                            <span id="report-date"></span>
+                            <span id="report-scan-type"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="report-content" id="report-output">
+                        <!-- Generated report will be inserted here -->
+                    </div>
+
+                    <div class="report-actions">
+                        <button class="action-btn word-btn" onclick="downloadWordReport()">
+                            <i class="fas fa-file-word"></i> Download Word
+                        </button>
+                        <button class="action-btn print-btn" onclick="printReport()">
+                            <i class="fas fa-print"></i> Print Report
+                        </button>
+                        <button class="action-btn copy-btn" onclick="copyReport()">
+                            <i class="fas fa-copy"></i> Copy Report
+                        </button>
+                        <button class="action-btn new-btn" onclick="newReport()">
+                            <i class="fas fa-plus"></i> New Report
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>&copy; 2025 DocAssist - Free & Open Source Medical AI Assistant</p>
+        </footer>
+    </div>
+
+    <script src="https://unpkg.com/docx@8.2.2/build/index.js"></script>
+    <script src="knowledge-base.js"></script>
+    <script src="report-templates.js"></script>
+    <script src="usg-abdomen-samples.js"></script>
+    <script src="azure-gpt-integration.js"></script>
+    <script src="word-generator.js"></script>
+    <script src="enhanced-ui.js"></script>
+    <script src="sample-data.js"></script>
+    <script src="voice-input.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

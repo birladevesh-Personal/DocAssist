@@ -1,0 +1,236 @@
+/* Voice Input Styles for DocAssist */
+
+/* Voice input container */
+.voice-input-container {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.voice-input-container input,
+.voice-input-container textarea {
+    flex: 1;
+    padding-right: 50px; /* Make room for voice button when overlapped */
+}
+
+/* Voice button styles */
+.voice-btn {
+    position: relative;
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    z-index: 10;
+}
+
+.voice-btn:hover {
+    background: linear-gradient(135deg, #45a049, #4CAF50);
+    transform: translateY(-1px);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.25);
+}
+
+.voice-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Voice button for textareas - positioned absolute */
+.voice-btn-textarea {
+    position: absolute;
+    right: 8px;
+    top: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 14px;
+}
+
+/* Voice button states */
+.voice-btn.recording {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+    animation: recording-pulse 1s infinite;
+}
+
+.voice-btn.processing {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.voice-btn.error {
+    background: linear-gradient(135deg, #e91e63, #c2185b);
+    animation: error-shake 0.5s ease-in-out;
+}
+
+/* Recording pulse animation */
+@keyframes recording-pulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 2px 4px rgba(244, 67, 54, 0.3);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 4px 8px rgba(244, 67, 54, 0.5);
+    }
+}
+
+/* Error shake animation */
+@keyframes error-shake {
+    0%, 20%, 50%, 80%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-5px); }
+    30% { transform: translateX(5px); }
+    60% { transform: translateX(-3px); }
+    90% { transform: translateX(3px); }
+}
+
+/* Voice notifications */
+.voice-notification {
+    position: fixed;
+    top: 80px;
+    right: 20px;
+    background: #333;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    z-index: 9999;
+    max-width: 300px;
+    opacity: 0;
+    transform: translateX(100px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.voice-notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.voice-notification-success {
+    background: linear-gradient(135deg, #4CAF50, #45a049);
+}
+
+.voice-notification-error {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+.voice-notification-warning {
+    background: linear-gradient(135deg, #ff9800, #f57c00);
+}
+
+.voice-notification-info {
+    background: linear-gradient(135deg, #2196F3, #1976D2);
+}
+
+/* Interim feedback */
+.voice-interim-feedback {
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(33, 150, 243, 0.9);
+    color: white;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-style: italic;
+    z-index: 9998;
+    display: none;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .voice-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 14px;
+    }
+    
+    .voice-btn-textarea {
+        width: 32px;
+        height: 32px;
+        font-size: 12px;
+        right: 6px;
+        top: 6px;
+    }
+    
+    .voice-notification {
+        right: 10px;
+        left: 10px;
+        max-width: none;
+        font-size: 13px;
+    }
+    
+    .voice-input-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 6px;
+    }
+    
+    .voice-input-container input,
+    .voice-input-container textarea {
+        padding-right: 12px;
+    }
+}
+
+/* Accessibility improvements */
+.voice-btn:focus {
+    outline: 2px solid #2196F3;
+    outline-offset: 2px;
+}
+
+.voice-btn[aria-pressed="true"] {
+    background: linear-gradient(135deg, #f44336, #d32f2f);
+}
+
+/* Integration with existing DocAssist styles */
+.form-group .voice-input-container {
+    margin-top: 5px;
+}
+
+.form-group .voice-input-container input,
+.form-group .voice-input-container textarea {
+    border-radius: 8px;
+    border: 2px solid #e1e5e9;
+    padding: 12px;
+    font-size: 14px;
+    transition: border-color 0.3s ease;
+}
+
+.form-group .voice-input-container input:focus,
+.form-group .voice-input-container textarea:focus {
+    border-color: #007bff;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.1);
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+    .voice-notification {
+        background: #555;
+        color: #fff;
+    }
+    
+    .voice-interim-feedback {
+        background: rgba(66, 165, 245, 0.9);
+    }
+}
+
+/* Print mode - hide voice buttons */
+@media print {
+    .voice-btn,
+    .voice-notification,
+    .voice-interim-feedback {
+        display: none !important;
+    }
+}

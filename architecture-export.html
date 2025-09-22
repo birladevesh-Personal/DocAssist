@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocAssist - Architecture Diagram Export</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/docx/8.2.2/docx.min.js"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(45deg, #2c3e50, #3498db);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+            font-weight: 300;
+        }
+        
+        .header p {
+            margin: 10px 0 0 0;
+            opacity: 0.9;
+            font-size: 1.1em;
+        }
+        
+        .content {
+            padding: 40px;
+        }
+        
+        .diagram-preview {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            line-height: 1.2;
+            overflow-x: auto;
+            white-space: pre;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        .export-section {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 30px;
+            margin: 20px 0;
+            text-align: center;
+        }
+        
+        .export-btn {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1em;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            min-width: 200px;
+        }
+        
+        .export-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+        
+        .export-btn:active {
+            transform: translateY(0);
+        }
+        
+        .status {
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+        
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .feature-card {
+            background: white;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+        }
+        
+        .feature-icon {
+            font-size: 2em;
+            margin-bottom: 10px;
+            color: #3498db;
+        }
+        
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>DocAssist Architecture Export</h1>
+            <p>Convert System Architecture Diagrams to Professional Word Documents</p>
+        </div>
+        
+        <div class="content">
+            <h2>Architecture Diagram Preview</h2>
+            <div class="diagram-preview" id="diagramPreview">Loading architecture diagram...</div>
+            
+            <div class="export-section">
+                <h3>Export Options</h3>
+                <div class="features">
+                    <div class="feature-card">
+                        <div class="feature-icon">📄</div>
+                        <h4>Complete Architecture</h4>
+                        <p>Full system architecture with all components and data flow diagrams</p>
+                        <button class="export-btn" onclick="exportFullArchitecture()">Export Complete Architecture</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">📊</div>
+                        <h4>Component Diagram</h4>
+                        <p>Detailed component breakdown and technical specifications</p>
+                        <button class="export-btn" onclick="exportComponentDiagram()">Export Component Diagram</button>
+                    </div>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">🚀</div>
+                        <h4>Deployment Guide</h4>
+                        <p>Deployment architecture and infrastructure requirements</p>
+                        <button class="export-btn" onclick="exportDeploymentGuide()">Export Deployment Guide</button>
+                    </div>
+                </div>
+                
+                <div class="loading" id="loading">
+                    <div class="spinner"></div>
+                    <p>Generating Word document...</p>
+                </div>
+                
+                <div class="status" id="status"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Architecture diagram content
+        const architectureDiagram = `┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        DOCASSIST SYSTEM ARCHITECTURE                                       │
+│                                      Medical Imaging Report Generator                                      │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                              USER LAYER                                                    │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Radiologist   │    Resident     │    Technician   │     Student     │    Supervisor   │    IT Admin     │
+│                 │                 │                 │                 │                 │                 │
+│ • Generate      │ • Learn from    │ • Quality       │ • Training      │ • Review        │ • Deploy        │
+│   Reports       │   Templates     │   Control       │   Cases         │   Reports       │ • Maintain      │
+│ • Export Word   │ • Practice      │ • Consistency   │ • Study Samples │ • Standards     │ • Backup        │
+│ • Print Reports │   Cases         │   Check         │ • AI Learning   │   Check         │ • Update        │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        PRESENTATION LAYER                                                  │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  HTML Structure │   CSS Styling   │  UI Components  │   Responsive    │   Accessibility │   Animations    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ index.html      │ styles.css      │                 │                 │                 │                 │
+│                 │                 │ ┌─────────────┐ │ • Mobile First  │ • ARIA Labels   │ • Smooth        │
+│ • Semantic      │ • Medical Theme │ │ Scan Cards  │ │ • Tablet        │ • Keyboard Nav  │   Transitions   │
+│   Markup        │ • Professional  │ │ ┌─────────┐ │ │ • Desktop       │ • Screen Reader │ • Loading       │
+│ • Form Elements │   Colors        │ │ │MRI-Knee │ │ │ • Print Ready   │   Support       │   Indicators    │
+│ • Report Layout │ • Typography    │ │ │MRI-Brain│ │ │ • High DPI      │ • Focus         │ • Notifications │
+│ • Modal Dialogs │ • Grid System   │ │ │MRI-Ankle│ │ │ • Touch         │   Management    │ • Progress Bars │
+│ • Print Styles  │ • Flexbox       │ │ │USG-Abd  │ │ │   Friendly      │                 │                 │
+│                 │ • CSS Variables │ │ └─────────┘ │ │                 │                 │                 │
+│                 │                 │ └─────────────┘ │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                      APPLICATION LOGIC LAYER                                              │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Core App      │  UI Enhancement │  State Mgmt     │   Validation    │   Event Router  │   Workflow      │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ app.js          │ enhanced-ui.js  │                 │                 │                 │                 │
+│                 │                 │ Global State:   │ ReportValidator │ Event Handlers: │ Flow Control:   │
+│ • Scan          │ • Progress      │ ┌─────────────┐ │                 │                 │                 │
+│   Selection     │   Indicators    │ │currentScan  │ │ • Input Length  │ • Click Events  │ ┌─────────────┐ │
+│ • Input         │ • Notifications │ │reportData   │ │ • Medical Terms │ • Form Submit   │ │ Selection   │ │
+│   Processing    │ • Error         │ │wordGenerator│ │ • Data Quality  │ • File Download │ │      ↓      │ │
+│ • Report        │   Handling      │ │uiState      │ │ • Structure     │ • Print Request │ │   Input     │ │
+│   Generation    │ • Success       │ └─────────────┘ │   Validation    │ • Modal Control │ │      ↓      │ │
+│ • File          │   Feedback      │                 │                 │                 │ │ Generation  │ │
+│   Management    │ • Loading       │ Session Mgmt:   │ Error Recovery: │ DOM Manipulation│ │      ↓      │ │
+│ • Navigation    │   States        │ • Auto-save     │ • Retry Logic   │ • Dynamic       │ │   Export    │ │
+│   Control       │                 │ • Preferences   │ • Fallbacks     │   Content       │ └─────────────┘ │
+│                 │                 │ • History       │ • User Guidance │ • State Updates │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                     KNOWLEDGE BASE & AI LAYER                                             │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  Medical        │   AI Engine     │  Template       │   Sample Data   │   Medical       │   Processing    │
+│  Knowledge      │                 │  System         │                 │   Standards     │   Pipeline      │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ knowledge-      │                 │ report-         │ sample-data.js  │                 │                 │
+│ base.js         │ AI Functions:   │ templates.js    │                 │ Medical         │ Processing      │
+│                 │                 │                 │ MRI Knee Cases: │ Terminology:    │ Steps:          │
+│ Scan Types:     │ ┌─────────────┐ │ Sample Reports: │ ┌─────────────┐ │                 │                 │
+│ ┌─────────────┐ │ │Text Analysis│ │ ┌─────────────┐ │ │Normal Study │ │ • Anatomical    │ ┌─────────────┐ │
+│ │  MRI-Knee   │ │ │Keyword Match│ │ │Normal Report│ │ │ACL Tear     │ │   Terms         │ │1. Text Parse│ │
+│ │  - Bones    │ │ │Pattern Recog│ │ │ACL Tear Rpt │ │ │Degenerative │ │ • Pathology     │ │2. Keyword   │ │
+│ │  - Menisci  │ │ │Medical Logic│ │ │Degenerative │ │ │   Changes   │ │   Classification│ │   Analysis  │ │
+│ │  - Ligaments│ │ │Impression   │ │ │   Report    │ │ └─────────────┘ │ • Severity      │ │3. Template  │ │
+│ │  - Cartilage│ │ │ Generation  │ │ └─────────────┘ │                 │   Levels        │ │   Matching  │ │
+│ │             │ │ └─────────────┘ │                 │ Training Data:  │ • Standard      │ │4. Content   │ │
+│ │  MRI-Brain  │ │                 │ Word Templates: │ • Clinical      │   Phrases       │ │   Generation│ │
+│ │  MRI-Ankle  │ │ Algorithm:      │ • Structure     │   Scenarios     │ • Report        │ │5. Quality   │ │
+│ │  USG-Abdomen│ │ • Analyze Input │ • Formatting    │ • Expected      │   Structure     │ │   Check     │ │
+│ └─────────────┘ │ • Match Keywords│ • Sections      │   Outcomes      │                 │ └─────────────┘ │
+│                 │ • Generate Text │ • Styles        │ • Demo Content  │                 │                 │
+│ Common Findings:│ • Create        │                 │                 │                 │                 │
+│ • Normal        │   Impression    │                 │                 │                 │                 │
+│ • Pathological  │                 │                 │                 │                 │                 │
+│ • Degenerative  │                 │                 │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    EXPORT & DOCUMENT SERVICES                                             │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  Word Generator │  Document Proc  │  File System    │   Print Service │   Copy Service  │   Backup Sys    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ word-generator  │                 │                 │                 │                 │                 │
+│ .js             │ Document APIs:  │ Browser APIs:   │ Print Functions:│ Clipboard APIs: │ Version Control:│
+│                 │                 │                 │                 │                 │                 │
+│ Word Creation:  │ ┌─────────────┐ │ File Operations:│ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │
+│ ┌─────────────┐ │ │docx.js lib  │ │ ┌─────────────┐ │ │Print Layout │ │ │Text Copy    │ │ │Git Repo     │ │
+│ │Medical      │ │ │Blob Creation│ │ │File Download│ │ │Page Setup   │ │ │HTML Copy    │ │ │File Backup  │ │
+│ │ Formatting  │ │ │Buffer Mgmt  │ │ │Filename Gen │ │ │Header/Footer│ │ │Format Copy  │ │ │Restore Tools│ │
+│ │Template     │ │ │Stream Proc  │ │ │MIME Types   │ │ │Medical CSS  │ │ │Multi-format │ │ │Version Tags │ │
+│ │ Application │ │ │Error Handle │ │ │URL Creation │ │ │Report Style │ │ │ Selection   │ │ │Change Log   │ │
+│ │Metadata Add │ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │
+│ │Structure    │ │                 │                 │                 │                 │                 │
+│ │ Definition  │ │ Format Support: │ Download Flow:  │ Print Flow:     │ Copy Options:   │ Backup Flow:    │
+│ └─────────────┘ │ • .docx Format  │ • Generate Blob │ • CSS Print     │ • Plain Text    │ • Auto Backup   │
+│                 │ • Word 2007+    │ • Create URL    │ • Open Dialog   │ • Rich Text     │ • Manual Save   │
+│ Generation:     │ • LibreOffice   │ • Trigger Save  │ • Send to       │ • HTML Format   │ • Git Commits   │
+│ • Header        │ • Google Docs   │ • Cleanup       │   Printer       │ • Custom Format │ • Restore Point │
+│ • Patient Info  │   Compatible    │                 │                 │                 │                 │
+│ • Findings      │                 │                 │                 │                 │                 │
+│ • Impression    │                 │                 │                 │                 │                 │
+│ • Signature     │                 │                 │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       INFRASTRUCTURE LAYER                                                │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Web Browser   │  External Libs  │  Storage APIs   │  Security Layer │  Performance    │   Deployment    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│                 │                 │                 │                 │                 │                 │
+│ Browser Engine: │ CDN Libraries:  │ Storage System: │ Privacy & Sec:  │ Optimization:   │ Deploy Options: │
+│ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │
+│ │Chrome 80+   │ │ │docx.js      │ │ │localStorage │ │ │Client-side  │ │ │Lazy Loading │ │ │Local Files │ │
+│ │Firefox 75+  │ │ │ v8.2.2      │ │ │sessionStore │ │ │  Only       │ │ │Code Split   │ │ │Web Server  │ │
+│ │Safari 13+   │ │ │Font Awesome │ │ │IndexedDB    │ │ │No Data      │ │ │Compression  │ │ │CDN Hosting  │ │
+│ │Edge 80+     │ │ │ Icons       │ │ │ (future)    │ │ │ Upload      │ │ │Caching      │ │ │Intranet     │ │
+│ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ │HIPAA        │ │ │Minification │ │ │Cloud Static │ │
+│                 │                 │                 │ │ Compliant   │ │ └─────────────┘ │ └─────────────┘ │
+│ APIs Used:      │ No Frameworks:  │ Data Flow:      │ │Offline First│ │                 │                 │
+│ • File API      │ • Vanilla JS    │ • Session Only  │ │Local Process│ │ Performance:    │ Requirements:   │
+│ • Blob API      │ • ES6+ Features │ • No Persistent │ │Open Source  │ │ • Load: <2s     │ • Any Browser   │
+│ • URL API       │ • Modern Web    │   PHI Storage   │ └─────────────┘ │ • Generate: <3s │ • No Server     │
+│ • Print API     │   Standards     │ • Auto Cleanup  │                 │ • Memory: ~50MB │ • Offline OK    │
+│ • Download API  │ • No jQuery     │                 │                 │ • Size: ~2MB    │ • Cross Platform│
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          DATA FLOW DIAGRAM                                                │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+USER INPUT ──► SCAN SELECTION ──► CLINICAL FINDINGS ──► AI PROCESSING ──► REPORT GENERATION ──► EXPORT OPTIONS
+     │               │                    │                    │                    │                    │
+     ▼               ▼                    ▼                    ▼                    ▼                    ▼
+┌─────────┐  ┌─────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│UI Events│  │Scan Cards   │  │Text Input       │  │Knowledge Base   │  │Template Engine  │  │Word Generator   │
+│         │  │Selection    │  │Validation       │  │Keyword Analysis │  │Content Creation │  │Document Export  │
+│Click    │  │State Update │  │Auto-resize      │  │Pattern Match    │  │Impression Gen   │  │File Download    │
+│Type     │  │Visual       │  │Character Count  │  │Medical Logic    │  │Section Assembly │  │Print Preview    │
+│Submit   │  │Feedback     │  │Error Highlight  │  │Template Select  │  │Quality Check    │  │Copy Function    │
+└─────────┘  └─────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘
+     │               │                    │                    │                    │                    │
+     └───────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┘
+                     │                    │                    │                    │
+                     ▼                    ▼                    ▼                    ▼
+            ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+            │Application State│  │Processing Queue │  │Generated Content│  │Export Results   │
+            │                 │  │                 │  │                 │  │                 │
+            │currentScanType  │  │Input Validation │  │Report Sections  │  │Success/Error    │
+            │reportData       │  │AI Processing    │  │Medical Text     │  │File Status      │
+            │uiState          │  │Template Apply   │  │Formatted Output │  │User Feedback    │
+            │sessionData      │  │Quality Control  │  │Export Ready     │  │Next Actions     │
+            └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘`;
+
+        // Load architectural content from files
+        async function loadArchitectureContent() {
+            try {
+                // Display the main diagram
+                document.getElementById('diagramPreview').textContent = architectureDiagram;
+            } catch (error) {
+                document.getElementById('diagramPreview').textContent = 'Error loading architecture diagram: ' + error.message;
+            }
+        }
+
+        // Show status message
+        function showStatus(message, type = 'success') {
+            const statusEl = document.getElementById('status');
+            statusEl.textContent = message;
+            statusEl.className = `status ${type}`;
+            statusEl.style.display = 'block';
+            
+            if (type === 'success') {
+                setTimeout(() => {
+                    statusEl.style.display = 'none';
+                }, 5000);
+            }
+        }
+
+        // Show loading state
+        function showLoading(show) {
+            document.getElementById('loading').style.display = show ? 'block' : 'none';
+        }
+
+        // Export complete architecture documentation
+        async function exportFullArchitecture() {
+            showLoading(true);
+            
+            try {
+                const doc = new docx.Document({
+                    creator: "DocAssist Architecture Exporter",
+                    title: "DocAssist - Complete System Architecture",
+                    description: "Comprehensive system architecture documentation for DocAssist Medical Imaging Report Generator",
+                    sections: [
+                        {
+                            properties: {},
+                            children: [
+                                // Title Page
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "DocAssist",
+                                            bold: true,
+                                            size: 48,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    alignment: docx.AlignmentType.CENTER,
+                                    spacing: { after: 200 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Complete System Architecture",
+                                            size: 32,
+                                            color: "3498db"
+                                        })
+                                    ],
+                                    alignment: docx.AlignmentType.CENTER,
+                                    spacing: { after: 300 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Medical Imaging Report Generator",
+                                            size: 24,
+                                            italics: true
+                                        })
+                                    ],
+                                    alignment: docx.AlignmentType.CENTER,
+                                    spacing: { after: 400 }
+                                }),
+                                
+                                // Page break
+                                new docx.Paragraph({
+                                    children: [new docx.PageBreak()]
+                                }),
+                                
+                                // Table of Contents
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Table of Contents",
+                                            bold: true,
+                                            size: 28,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("1. System Overview ....................................... 3")
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("2. Architecture Layers .................................... 4")
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("3. Component Breakdown ................................... 5")
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("4. Data Flow Diagram ..................................... 6")
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("5. Technical Specifications .............................. 7")
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("6. Deployment Architecture ............................... 8")
+                                    ],
+                                    spacing: { after: 400 }
+                                }),
+                                
+                                // Page break
+                                new docx.Paragraph({
+                                    children: [new docx.PageBreak()]
+                                }),
+                                
+                                // System Overview
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "1. System Overview",
+                                            bold: true,
+                                            size: 24,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "DocAssist is a comprehensive AI-powered medical imaging report generation system designed to assist radiologists, residents, and medical professionals in creating standardized, professional medical reports.",
+                                            size: 22
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Key Features:",
+                                            bold: true,
+                                            size: 22
+                                        })
+                                    ],
+                                    spacing: { after: 100 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• AI-powered report generation for multiple scan types")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Professional Word document export")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Client-side processing for maximum privacy")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Responsive design for all devices")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Offline capability")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                // Architecture Diagram
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "2. System Architecture Diagram",
+                                            bold: true,
+                                            size: 24,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                // ASCII diagram in monospace font
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: architectureDiagram,
+                                            font: "Courier New",
+                                            size: 16
+                                        })
+                                    ],
+                                    spacing: { after: 400 }
+                                })
+                            ]
+                        }
+                    ]
+                });
+
+                const blob = await docx.Packer.toBlob(doc);
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `DocAssist-Complete-Architecture-${new Date().toISOString().split('T')[0]}.docx`;
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                showStatus('Complete architecture document exported successfully!');
+            } catch (error) {
+                showStatus('Error exporting document: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Export component diagram
+        async function exportComponentDiagram() {
+            showLoading(true);
+            
+            try {
+                const doc = new docx.Document({
+                    creator: "DocAssist Architecture Exporter",
+                    title: "DocAssist - Component Architecture",
+                    description: "Detailed component breakdown for DocAssist system",
+                    sections: [
+                        {
+                            properties: {},
+                            children: [
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "DocAssist Component Architecture",
+                                            bold: true,
+                                            size: 32,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    alignment: docx.AlignmentType.CENTER,
+                                    spacing: { after: 400 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "System Components Overview",
+                                            bold: true,
+                                            size: 24,
+                                            color: "3498db"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Frontend Components:",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• index.html - Main application interface")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• styles.css - Medical-themed styling and responsive design")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• app.js - Core application logic and workflow management")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• enhanced-ui.js - User interface enhancements and notifications")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "AI & Knowledge Components:",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• knowledge-base.js - Medical knowledge base and AI processing engine")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• report-templates.js - Sample report templates and medical standards")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• sample-data.js - Training data and clinical scenarios")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Export & Document Services:",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• word-generator.js - Professional Word document generation")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• docx.js library - Microsoft Word document creation and formatting")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Technical Architecture",
+                                            bold: true,
+                                            size: 24,
+                                            color: "3498db"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "The system follows a layered architecture pattern with clear separation of concerns:",
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("1. Presentation Layer - HTML, CSS, and UI components")
+                                    ],
+                                    numbering: { reference: "default", level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("2. Application Logic Layer - Core business logic and state management")
+                                    ],
+                                    numbering: { reference: "default", level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("3. Knowledge Base & AI Layer - Medical AI processing and templates")
+                                    ],
+                                    numbering: { reference: "default", level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("4. Export & Document Services - Word generation and file management")
+                                    ],
+                                    numbering: { reference: "default", level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("5. Infrastructure Layer - Browser APIs and external libraries")
+                                    ],
+                                    numbering: { reference: "default", level: 0 },
+                                    spacing: { after: 300 }
+                                })
+                            ]
+                        }
+                    ]
+                });
+
+                const blob = await docx.Packer.toBlob(doc);
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `DocAssist-Component-Architecture-${new Date().toISOString().split('T')[0]}.docx`;
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                showStatus('Component architecture document exported successfully!');
+            } catch (error) {
+                showStatus('Error exporting document: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Export deployment guide
+        async function exportDeploymentGuide() {
+            showLoading(true);
+            
+            try {
+                const doc = new docx.Document({
+                    creator: "DocAssist Architecture Exporter",
+                    title: "DocAssist - Deployment Architecture",
+                    description: "Deployment guide and infrastructure requirements for DocAssist",
+                    sections: [
+                        {
+                            properties: {},
+                            children: [
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "DocAssist Deployment Architecture",
+                                            bold: true,
+                                            size: 32,
+                                            color: "2c3e50"
+                                        })
+                                    ],
+                                    alignment: docx.AlignmentType.CENTER,
+                                    spacing: { after: 400 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Deployment Options",
+                                            bold: true,
+                                            size: 24,
+                                            color: "3498db"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "1. Local File System Deployment",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Simply open index.html in any modern web browser")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• No server setup required")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Works completely offline")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Maximum privacy and security")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "2. Web Server Deployment",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Deploy to any static web hosting service")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Compatible with Apache, Nginx, IIS")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Can be hosted on intranet for hospital use")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• HTTPS recommended for production")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "3. Cloud Deployment",
+                                            bold: true,
+                                            size: 20
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• GitHub Pages, Netlify, Vercel")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• AWS S3, Azure Static Web Apps")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Google Cloud Storage")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "System Requirements",
+                                            bold: true,
+                                            size: 24,
+                                            color: "3498db"
+                                        })
+                                    ],
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Browser Compatibility:",
+                                            bold: true,
+                                            size: 18
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Chrome 80+ (Recommended)")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Firefox 75+")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Safari 13+")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Microsoft Edge 80+")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun({
+                                            text: "Hardware Requirements:",
+                                            bold: true,
+                                            size: 18
+                                        })
+                                    ],
+                                    spacing: { after: 200 }
+                                }),
+                                
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• RAM: 4GB minimum, 8GB recommended")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Storage: 50MB for application files")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Network: Optional (works offline)")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 100 }
+                                }),
+                                new docx.Paragraph({
+                                    children: [
+                                        new docx.TextRun("• Screen Resolution: 1024x768 minimum")
+                                    ],
+                                    bullet: { level: 0 },
+                                    spacing: { after: 300 }
+                                })
+                            ]
+                        }
+                    ]
+                });
+
+                const blob = await docx.Packer.toBlob(doc);
+                const url = URL.createObjectURL(blob);
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `DocAssist-Deployment-Guide-${new Date().toISOString().split('T')[0]}.docx`;
+                link.click();
+                URL.revokeObjectURL(url);
+                
+                showStatus('Deployment guide exported successfully!');
+            } catch (error) {
+                showStatus('Error exporting document: ' + error.message, 'error');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Load content when page loads
+        document.addEventListener('DOMContentLoaded', loadArchitectureContent);
+    </script>
+</body>
+</html>

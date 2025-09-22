@@ -1,0 +1,219 @@
+/* Enhanced Report Formatting for Crisp, Professional Medical Reports */
+
+/* Technique Section */
+.report-technique {
+    background: linear-gradient(135deg, #e3f2fd, #f0f8ff) !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+    margin-bottom: 25px !important;
+    border-left: 5px solid #2196f3 !important;
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.08) !important;
+}
+
+.report-technique h4 {
+    color: #1565c0 !important;
+    margin-bottom: 12px !important;
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+}
+
+.report-technique p {
+    margin: 0 !important;
+    line-height: 1.7 !important;
+    color: #2c3e50 !important;
+    font-size: 14px !important;
+    font-style: italic !important;
+}
+
+/* Impression Section */
+.report-impression {
+    background: linear-gradient(135deg, #fff3e0, #fffbf0) !important;
+    padding: 24px !important;
+    border-radius: 12px !important;
+    margin: 30px 0 !important;
+    border-left: 6px solid #ff9800 !important;
+    box-shadow: 0 4px 8px rgba(255, 152, 0, 0.15) !important;
+    position: relative !important;
+}
+
+.report-impression h4 {
+    color: #e65100 !important;
+    margin-bottom: 15px !important;
+    font-size: 20px !important;
+    font-weight: 800 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1.2px !important;
+}
+
+.report-impression p {
+    margin: 0 !important;
+    line-height: 1.8 !important;
+    color: #2c3e50 !important;
+    font-size: 16px !important;
+    font-weight: 600 !important;
+    text-align: justify !important;
+}
+
+.report-impression strong {
+    color: #d84315 !important;
+    font-weight: 700 !important;
+}
+
+/* Enhanced Findings Sections - Override existing styles */
+.findings-section {
+    margin-bottom: 18px !important;
+    padding: 16px !important;
+    background: linear-gradient(135deg, #f8f9fa, #ffffff) !important;
+    border-radius: 8px !important;
+    border-left: 4px solid #007bff !important;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05) !important;
+    transition: all 0.3s ease !important;
+}
+
+.findings-section:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1) !important;
+    transform: translateY(-1px) !important;
+}
+
+.findings-section h5 {
+    color: #2c3e50 !important;
+    margin-bottom: 10px !important;
+    font-size: 15px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    border-bottom: 2px solid #e9ecef !important;
+    padding-bottom: 6px !important;
+}
+
+.findings-section p {
+    margin: 0 !important;
+    line-height: 1.6 !important;
+    color: #2d3436 !important;
+    font-size: 14px !important;
+    text-align: justify !important;
+}
+
+/* Report Section Layout */
+.report-section {
+    background: linear-gradient(135deg, #ffffff, #f8f9fa) !important;
+    border-radius: 15px !important;
+    padding: 30px !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+    border: 1px solid #e9ecef !important;
+    margin: 20px 0 !important;
+}
+
+#report-output {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif !important;
+    line-height: 1.6 !important;
+    color: #2c3e50 !important;
+}
+
+#report-scan-type {
+    font-size: 24px !important;
+    font-weight: 800 !important;
+    color: #2c3e50 !important;
+    margin-bottom: 25px !important;
+    text-align: center !important;
+    padding-bottom: 15px !important;
+    border-bottom: 3px solid #007bff !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 15px !important;
+}
+
+.report-findings h4 {
+    color: #2c3e50 !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    margin-bottom: 20px !important;
+    text-transform: uppercase !important;
+    letter-spacing: 1px !important;
+    border-bottom: 3px solid #28a745 !important;
+    padding-bottom: 10px !important;
+    display: inline-block !important;
+}
+
+/* Severity-based styling */
+.severity-normal .findings-section {
+    border-left-color: #28a745 !important;
+    background: linear-gradient(135deg, #f0fff4, #ffffff) !important;
+}
+
+.severity-mild .findings-section {
+    border-left-color: #ffc107 !important;
+    background: linear-gradient(135deg, #fffbf0, #ffffff) !important;
+}
+
+.severity-moderate .findings-section {
+    border-left-color: #fd7e14 !important;
+    background: linear-gradient(135deg, #fff3e0, #ffffff) !important;
+}
+
+.severity-severe .findings-section {
+    border-left-color: #dc3545 !important;
+    background: linear-gradient(135deg, #fff5f5, #ffffff) !important;
+}
+
+/* Enhanced AI badges */
+.ai-badge {
+    background: linear-gradient(135deg, #007bff, #0056b3) !important;
+    color: white !important;
+    padding: 6px 14px !important;
+    border-radius: 16px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3) !important;
+    animation: pulse-ai 2s infinite !important;
+}
+
+.kb-badge {
+    background: linear-gradient(135deg, #6c757d, #495057) !important;
+    color: white !important;
+    padding: 6px 14px !important;
+    border-radius: 16px !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    box-shadow: 0 2px 6px rgba(108, 117, 125, 0.3) !important;
+}
+
+@keyframes pulse-ai {
+    0% { box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3); }
+    50% { box-shadow: 0 4px 12px rgba(0, 123, 255, 0.5); }
+    100% { box-shadow: 0 2px 6px rgba(0, 123, 255, 0.3); }
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .report-section {
+        padding: 20px !important;
+        border-radius: 10px !important;
+    }
+    
+    .report-impression {
+        padding: 18px !important;
+        margin: 20px 0 !important;
+    }
+    
+    .report-technique {
+        padding: 16px !important;
+    }
+    
+    .findings-section {
+        padding: 14px !important;
+    }
+    
+    #report-scan-type {
+        font-size: 20px !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+    }
+}

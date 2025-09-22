@@ -1,0 +1,36 @@
+# Ignore temporary and system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Ignore editor files
+.vscode/
+*.swp
+*.swo
+*~
+
+# API Keys and Secrets - NEVER COMMIT THESE!
+*.env
+.env*
+api-key.txt
+api-keys.*
+secrets.*
+config/api-key.js
+azure-api-key.*
+
+# Ignore backup directories (optional - you can choose to version these too)
+# versions/
+
+# Ignore log files
+*.log
+
+# Ignore temporary files
+*.tmp
+*.temp
+
+# Ignore node_modules if you add Node.js later
+node_modules/
+
+# Ignore build directories if you add build process later
+dist/
+build/

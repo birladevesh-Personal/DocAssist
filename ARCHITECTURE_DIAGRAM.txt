@@ -1,0 +1,161 @@
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        DOCASSIST SYSTEM ARCHITECTURE                                       │
+│                                      Medical Imaging Report Generator                                      │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                              USER LAYER                                                    │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Radiologist   │    Resident     │    Technician   │     Student     │    Supervisor   │    IT Admin     │
+│                 │                 │                 │                 │                 │                 │
+│ • Generate      │ • Learn from    │ • Quality       │ • Training      │ • Review        │ • Deploy        │
+│   Reports       │   Templates     │   Control       │   Cases         │   Reports       │ • Maintain      │
+│ • Export Word   │ • Practice      │ • Consistency   │ • Study Samples │ • Standards     │ • Backup        │
+│ • Print Reports │   Cases         │   Check         │ • AI Learning   │   Check         │ • Update        │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        PRESENTATION LAYER                                                  │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  HTML Structure │   CSS Styling   │  UI Components  │   Responsive    │   Accessibility │   Animations    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ index.html      │ styles.css      │                 │                 │                 │                 │
+│                 │                 │ ┌─────────────┐ │ • Mobile First  │ • ARIA Labels   │ • Smooth        │
+│ • Semantic      │ • Medical Theme │ │ Scan Cards  │ │ • Tablet        │ • Keyboard Nav  │   Transitions   │
+│   Markup        │ • Professional  │ │ ┌─────────┐ │ │ • Desktop       │ • Screen Reader │ • Loading       │
+│ • Form Elements │   Colors        │ │ │MRI-Knee │ │ │ • Print Ready   │   Support       │   Indicators    │
+│ • Report Layout │ • Typography    │ │ │MRI-Brain│ │ │ • High DPI      │ • Focus         │ • Notifications │
+│ • Modal Dialogs │ • Grid System   │ │ │MRI-Ankle│ │ │ • Touch         │   Management    │ • Progress Bars │
+│ • Print Styles  │ • Flexbox       │ │ │USG-Abd  │ │ │   Friendly      │                 │                 │
+│                 │ • CSS Variables │ │ └─────────┘ │ │                 │                 │                 │
+│                 │                 │ └─────────────┘ │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                      APPLICATION LOGIC LAYER                                              │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Core App      │  UI Enhancement │  State Mgmt     │   Validation    │   Event Router  │   Workflow      │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ app.js          │ enhanced-ui.js  │                 │                 │                 │                 │
+│                 │                 │ Global State:   │ ReportValidator │ Event Handlers: │ Flow Control:   │
+│ • Scan          │ • Progress      │ ┌─────────────┐ │                 │                 │                 │
+│   Selection     │   Indicators    │ │currentScan  │ │ • Input Length  │ • Click Events  │ ┌─────────────┐ │
+│ • Input         │ • Notifications │ │reportData   │ │ • Medical Terms │ • Form Submit   │ │ Selection   │ │
+│   Processing    │ • Error         │ │wordGenerator│ │ • Data Quality  │ • File Download │ │      ↓      │ │
+│ • Report        │   Handling      │ │uiState      │ │ • Structure     │ • Print Request │ │   Input     │ │
+│   Generation    │ • Success       │ └─────────────┘ │   Validation    │ • Modal Control │ │      ↓      │ │
+│ • File          │   Feedback      │                 │                 │                 │ │ Generation  │ │
+│   Management    │ • Loading       │ Session Mgmt:   │ Error Recovery: │ DOM Manipulation│ │      ↓      │ │
+│ • Navigation    │   States        │ • Auto-save     │ • Retry Logic   │ • Dynamic       │ │   Export    │ │
+│   Control       │                 │ • Preferences   │ • Fallbacks     │   Content       │ └─────────────┘ │
+│                 │                 │ • History       │ • User Guidance │ • State Updates │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                     KNOWLEDGE BASE & AI LAYER                                             │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  Medical        │   AI Engine     │  Template       │   Sample Data   │   Medical       │   Processing    │
+│  Knowledge      │                 │  System         │                 │   Standards     │   Pipeline      │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ knowledge-      │                 │ report-         │ sample-data.js  │                 │                 │
+│ base.js         │ AI Functions:   │ templates.js    │                 │ Medical         │ Processing      │
+│                 │                 │                 │ MRI Knee Cases: │ Terminology:    │ Steps:          │
+│ Scan Types:     │ ┌─────────────┐ │ Sample Reports: │ ┌─────────────┐ │                 │                 │
+│ ┌─────────────┐ │ │Text Analysis│ │ ┌─────────────┐ │ │Normal Study │ │ • Anatomical    │ ┌─────────────┐ │
+│ │  MRI-Knee   │ │ │Keyword Match│ │ │Normal Report│ │ │ACL Tear     │ │   Terms         │ │1. Text Parse│ │
+│ │  - Bones    │ │ │Pattern Recog│ │ │ACL Tear Rpt │ │ │Degenerative │ │ • Pathology     │ │2. Keyword   │ │
+│ │  - Menisci  │ │ │Medical Logic│ │ │Degenerative │ │ │   Changes   │ │   Classification│ │   Analysis  │ │
+│ │  - Ligaments│ │ │Impression   │ │ │   Report    │ │ └─────────────┘ │ • Severity      │ │3. Template  │ │
+│ │  - Cartilage│ │ │ Generation  │ │ └─────────────┘ │                 │   Levels        │ │   Matching  │ │
+│ │             │ │ └─────────────┘ │                 │ Training Data:  │ • Standard      │ │4. Content   │ │
+│ │  MRI-Brain  │ │                 │ Word Templates: │ • Clinical      │   Phrases       │ │   Generation│ │
+│ │  MRI-Ankle  │ │ Algorithm:      │ • Structure     │   Scenarios     │ • Report        │ │5. Quality   │ │
+│ │  USG-Abdomen│ │ • Analyze Input │ • Formatting    │ • Expected      │   Structure     │ │   Check     │ │
+│ └─────────────┘ │ • Match Keywords│ • Sections      │   Outcomes      │                 │ └─────────────┘ │
+│                 │ • Generate Text │ • Styles        │ • Demo Content  │                 │                 │
+│ Common Findings:│ • Create        │                 │                 │                 │                 │
+│ • Normal        │   Impression    │                 │                 │                 │                 │
+│ • Pathological  │                 │                 │                 │                 │                 │
+│ • Degenerative  │                 │                 │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                    EXPORT & DOCUMENT SERVICES                                             │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│  Word Generator │  Document Proc  │  File System    │   Print Service │   Copy Service  │   Backup Sys    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│ word-generator  │                 │                 │                 │                 │                 │
+│ .js             │ Document APIs:  │ Browser APIs:   │ Print Functions:│ Clipboard APIs: │ Version Control:│
+│                 │                 │                 │                 │                 │                 │
+│ Word Creation:  │ ┌─────────────┐ │ File Operations:│ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │
+│ ┌─────────────┐ │ │docx.js lib  │ │ ┌─────────────┐ │ │Print Layout │ │ │Text Copy    │ │ │Git Repo     │ │
+│ │Medical      │ │ │Blob Creation│ │ │File Download│ │ │Page Setup   │ │ │HTML Copy    │ │ │File Backup  │ │
+│ │ Formatting  │ │ │Buffer Mgmt  │ │ │Filename Gen │ │ │Header/Footer│ │ │Format Copy  │ │ │Restore Tools│ │
+│ │Template     │ │ │Stream Proc  │ │ │MIME Types   │ │ │Medical CSS  │ │ │Multi-format │ │ │Version Tags │ │
+│ │ Application │ │ │Error Handle │ │ │URL Creation │ │ │Report Style │ │ │ Selection   │ │ │Change Log   │ │
+│ │Metadata Add │ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │
+│ │Structure    │ │                 │                 │                 │                 │                 │
+│ │ Definition  │ │ Format Support: │ Download Flow:  │ Print Flow:     │ Copy Options:   │ Backup Flow:    │
+│ └─────────────┘ │ • .docx Format  │ • Generate Blob │ • CSS Print     │ • Plain Text    │ • Auto Backup   │
+│                 │ • Word 2007+    │ • Create URL    │ • Open Dialog   │ • Rich Text     │ • Manual Save   │
+│ Generation:     │ • LibreOffice   │ • Trigger Save  │ • Send to       │ • HTML Format   │ • Git Commits   │
+│ • Header        │ • Google Docs   │ • Cleanup       │   Printer       │ • Custom Format │ • Restore Point │
+│ • Patient Info  │   Compatible    │                 │                 │                 │                 │
+│ • Findings      │                 │                 │                 │                 │                 │
+│ • Impression    │                 │                 │                 │                 │                 │
+│ • Signature     │                 │                 │                 │                 │                 │
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+                                                        │
+                                                        ▼
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                       INFRASTRUCTURE LAYER                                                │
+├─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┬─────────────────┤
+│   Web Browser   │  External Libs  │  Storage APIs   │  Security Layer │  Performance    │   Deployment    │
+├─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┼─────────────────┤
+│                 │                 │                 │                 │                 │                 │
+│ Browser Engine: │ CDN Libraries:  │ Storage System: │ Privacy & Sec:  │ Optimization:   │ Deploy Options: │
+│ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │ ┌─────────────┐ │
+│ │Chrome 80+   │ │ │docx.js      │ │ │localStorage │ │ │Client-side  │ │ │Lazy Loading │ │ │Local Files │ │
+│ │Firefox 75+  │ │ │ v8.2.2      │ │ │sessionStore │ │ │  Only       │ │ │Code Split   │ │ │Web Server  │ │
+│ │Safari 13+   │ │ │Font Awesome │ │ │IndexedDB    │ │ │No Data      │ │ │Compression  │ │ │CDN Hosting  │ │
+│ │Edge 80+     │ │ │ Icons       │ │ │ (future)    │ │ │ Upload      │ │ │Caching      │ │ │Intranet     │ │
+│ └─────────────┘ │ └─────────────┘ │ └─────────────┘ │ │HIPAA        │ │ │Minification │ │ │Cloud Static │ │
+│                 │                 │                 │ │ Compliant   │ │ └─────────────┘ │ └─────────────┘ │
+│ APIs Used:      │ No Frameworks:  │ Data Flow:      │ │Offline First│ │                 │                 │
+│ • File API      │ • Vanilla JS    │ • Session Only  │ │Local Process│ │ Performance:    │ Requirements:   │
+│ • Blob API      │ • ES6+ Features │ • No Persistent │ │Open Source  │ │ • Load: <2s     │ • Any Browser   │
+│ • URL API       │ • Modern Web    │   PHI Storage   │ └─────────────┘ │ • Generate: <3s │ • No Server     │
+│ • Print API     │   Standards     │ • Auto Cleanup  │                 │ • Memory: ~50MB │ • Offline OK    │
+│ • Download API  │ • No jQuery     │                 │                 │ • Size: ~2MB    │ • Cross Platform│
+└─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┴─────────────────┘
+
+┌─────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                          DATA FLOW DIAGRAM                                                │
+└─────────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+USER INPUT ──► SCAN SELECTION ──► CLINICAL FINDINGS ──► AI PROCESSING ──► REPORT GENERATION ──► EXPORT OPTIONS
+     │               │                    │                    │                    │                    │
+     ▼               ▼                    ▼                    ▼                    ▼                    ▼
+┌─────────┐  ┌─────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+│UI Events│  │Scan Cards   │  │Text Input       │  │Knowledge Base   │  │Template Engine  │  │Word Generator   │
+│         │  │Selection    │  │Validation       │  │Keyword Analysis │  │Content Creation │  │Document Export  │
+│Click    │  │State Update │  │Auto-resize      │  │Pattern Match    │  │Impression Gen   │  │File Download    │
+│Type     │  │Visual       │  │Character Count  │  │Medical Logic    │  │Section Assembly │  │Print Preview    │
+│Submit   │  │Feedback     │  │Error Highlight  │  │Template Select  │  │Quality Check    │  │Copy Function    │
+└─────────┘  └─────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘
+     │               │                    │                    │                    │                    │
+     └───────────────┼────────────────────┼────────────────────┼────────────────────┼────────────────────┘
+                     │                    │                    │                    │
+                     ▼                    ▼                    ▼                    ▼
+            ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐  ┌─────────────────┐
+            │Application State│  │Processing Queue │  │Generated Content│  │Export Results   │
+            │                 │  │                 │  │                 │  │                 │
+            │currentScanType  │  │Input Validation │  │Report Sections  │  │Success/Error    │
+            │reportData       │  │AI Processing    │  │Medical Text     │  │File Status      │
+            │uiState          │  │Template Apply   │  │Formatted Output │  │User Feedback    │
+            │sessionData      │  │Quality Control  │  │Export Ready     │  │Next Actions     │
+            └─────────────────┘  └─────────────────┘  └─────────────────┘  └─────────────────┘
